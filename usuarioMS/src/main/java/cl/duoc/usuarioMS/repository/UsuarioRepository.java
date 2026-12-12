@@ -10,6 +10,5 @@ import cl.duoc.usuarioMS.model.Usuario;
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
-    // Spring genera la consulta a partir del nombre: WHERE LOWER(correo) = LOWER(?)
     Optional<Usuario> findByCorreoIgnoreCase(String correo);
 }

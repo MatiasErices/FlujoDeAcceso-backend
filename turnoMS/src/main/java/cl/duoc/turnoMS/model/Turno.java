@@ -16,7 +16,6 @@ public class Turno {
     @Schema(description = "Identificador del turno", example = "1")
     private Long id;
 
-    // Id del usuario en usuarioMS: NO es clave foránea porque está en otra base de datos
     @Column(name = "usuario_id", nullable = false)
     @Schema(description = "Id del empleado (usuarioMS)", example = "1")
     private Long usuarioId;

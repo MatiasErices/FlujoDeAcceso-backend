@@ -5,7 +5,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
-/** Convierte una contraseña en su hash SHA-256 (texto hexadecimal), igual que la app. */
 public final class HashClave {
 
     private HashClave() {

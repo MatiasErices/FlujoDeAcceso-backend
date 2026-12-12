@@ -10,7 +10,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-/** Convierte las excepciones en respuestas HTTP con un JSON {"mensaje": "..."}. */
 @RestControllerAdvice
 public class ManejadorErrores {
 

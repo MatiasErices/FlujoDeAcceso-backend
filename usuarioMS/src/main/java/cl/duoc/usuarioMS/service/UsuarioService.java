@@ -35,13 +35,11 @@ public class UsuarioService {
         return aDTO(usuario);
     }
 
-    /** Compara el hash de la clave escrita con el hash guardado. */
     public UsuarioDTO login(LoginRequest request) {
         Usuario usuario = usuarioRepository.findByCorreoIgnoreCase(request.getCorreo().trim())
                 .orElseThrow(() -> new SecurityException(MENSAJE_LOGIN_INVALIDO));
 
         if (!usuario.getClaveHash().equals(HashClave.hash(request.getClave()))) {
-            // Mismo mensaje si falla el correo o la clave: no revela qué cuentas existen
             throw new SecurityException(MENSAJE_LOGIN_INVALIDO);
         }
         return aDTO(usuario);

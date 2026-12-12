@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import cl.duoc.turnoMS.dto.UsuarioDTO;
 
-/** Llama a usuarioMS por HTTP (comunicación entre microservicios). */
 @FeignClient(name = "usuarioMS", url = "${usuario-ms.url}")
 public interface UsuarioClient {
 

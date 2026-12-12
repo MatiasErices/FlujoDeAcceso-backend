@@ -16,7 +16,7 @@ import cl.duoc.turnoMS.util.Reparto;
 public class DataLoader implements CommandLineRunner {
 
     private static final String FECHA_DEMO = "2026-10-13";
-    private static final int[] PESOS_POR_HORA = { 16, 20, 24, 22, 18 }; // % de cada hora del turno
+    private static final int[] PESOS_POR_HORA = { 16, 20, 24, 22, 18 };
 
     @Autowired
     private TurnoRepository turnoRepository;
@@ -28,7 +28,6 @@ public class DataLoader implements CommandLineRunner {
     public void run(String... args) throws Exception {
 
         if (turnoRepository.count() == 0) {
-            // usuarioId, acceso, turno, {hombres, mujeres, menores, sinClasificar, tránsito}, exportado
             crearTurnoDemo(1L, Acceso.A1, TipoTurno.AM, new int[] { 210, 246, 71, 13, 128 }, true);
             crearTurnoDemo(4L, Acceso.A2, TipoTurno.AM, new int[] { 148, 173, 50, 9, 54 }, true);
             crearTurnoDemo(5L, Acceso.A3, TipoTurno.AM, new int[] { 117, 136, 40, 7, 28 }, true);
@@ -48,7 +47,6 @@ public class DataLoader implements CommandLineRunner {
         Turno turno = turnoRepository.save(new Turno(null, usuarioId, acceso, tipo, FECHA_DEMO,
                 tipo.getHoraInicio() + ":00", tipo.getHoraFin() + ":00", "", exportado, false));
 
-        // Reparte cada categoría entre las 5 horas del turno
         int[][] porCategoria = new int[5][];
         for (int c = 0; c < 5; c++) {
             porCategoria[c] = Reparto.repartir(totales[c], PESOS_POR_HORA);
