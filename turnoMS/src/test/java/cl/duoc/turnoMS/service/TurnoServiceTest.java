@@ -32,16 +32,16 @@ import cl.duoc.turnoMS.repository.TurnoRepository;
 public class TurnoServiceTest {
 
     @Mock
-    private TurnoRepository turnoRepository;   // simulado: no toca MySQL
+    private TurnoRepository turnoRepository;
 
     @Mock
-    private ConteoRepository conteoRepository; // simulado
+    private ConteoRepository conteoRepository;
 
     @Mock
-    private UsuarioClient usuarioClient;       // simulado: no llama a usuarioMS
+    private UsuarioClient usuarioClient;
 
     @InjectMocks
-    private TurnoService service;              // real
+    private TurnoService service;
 
     private Turno turnoAbierto;
 
@@ -54,7 +54,7 @@ public class TurnoServiceTest {
     void crear_guardaElTurnoAbiertoYSinExportar() {
         when(turnoRepository.save(any(Turno.class))).thenAnswer(inv -> {
             Turno t = inv.getArgument(0);
-            t.setId(10L); // simula el id que asigna MySQL
+            t.setId(10L);
             return t;
         });
 
@@ -85,7 +85,7 @@ public class TurnoServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> service.guardarConteo(1L, 10, new ConteoRequest(2, 1, 0, 0, 5)));
 
-        verify(conteoRepository, never()).save(any()); // no se guardó nada
+        verify(conteoRepository, never()).save(any());
     }
 
     @Test
@@ -93,7 +93,7 @@ public class TurnoServiceTest {
         when(turnoRepository.findById(1L)).thenReturn(Optional.of(turnoAbierto));
 
         assertThrows(IllegalArgumentException.class,
-                () -> service.guardarConteo(1L, 16, new ConteoRequest(1, 0, 0, 0, 0))); // 16:00 no es AM
+                () -> service.guardarConteo(1L, 16, new ConteoRequest(1, 0, 0, 0, 0)));
     }
 
     @Test
@@ -130,9 +130,9 @@ public class TurnoServiceTest {
 
         ConteoDTO r = service.corregirConteo(1L, 10, new CorreccionRequest(3L, 30, 36, 10, 2, 14));
 
-        assertEquals(30, r.getHombres());       // se corrigió de 31 a 30
+        assertEquals(30, r.getHombres());
         assertTrue(turnoAbierto.isCorregido());
-        assertFalse(turnoAbierto.isExportado()); // hay que volver a exportar
+        assertFalse(turnoAbierto.isExportado());
         verify(turnoRepository).save(turnoAbierto);
     }
 

@@ -22,7 +22,6 @@ public class UsuarioController {
     @GetMapping
     @Operation(summary = "Listar usuarios", description = "Devuelve todos los usuarios (sin contraseñas).")
     public ResponseEntity<List<UsuarioDTO>> listar() {
-        // Siempre 200 con una lista (aunque esté vacía): la app espera una lista, no un 204
         return ResponseEntity.ok(service.listar());
     }
 

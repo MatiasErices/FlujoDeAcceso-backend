@@ -19,7 +19,7 @@ public class Conteo {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "turno_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE) // al borrar el turno, MySQL borra sus conteos
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Turno turno;
 
     @Column(nullable = false)
@@ -34,7 +34,6 @@ public class Conteo {
 
     private int transito;
 
-    /** El tránsito NO se suma: ya está incluido en los ingresos. */
     public int totalIngresos() {
         return hombres + mujeres + menores + sinClasificar;
     }

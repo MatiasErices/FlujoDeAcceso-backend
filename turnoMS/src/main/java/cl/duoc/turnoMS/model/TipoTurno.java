@@ -1,6 +1,5 @@
 package cl.duoc.turnoMS.model;
 
-/** Turnos con su horario: inicio incluido y fin excluido (igual que en la app). */
 public enum TipoTurno {
 
     AM(10, 15),

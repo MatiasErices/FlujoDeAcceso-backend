@@ -32,8 +32,6 @@ public class TurnoService {
     @Autowired
     private UsuarioClient usuarioClient;
 
-    // ---------- Turnos ----------
-
     public TurnoDTO crear(TurnoRequest request) {
         Turno turno = new Turno(null, request.getUsuarioId(), request.getAcceso(), request.getTipo(),
                 request.getFecha(), request.getHoraInicioReal(), null, request.getFotoUri(), false, false);
@@ -61,13 +59,11 @@ public class TurnoService {
     }
 
     public void eliminar(Long id) {
-        turnoRepository.delete(obtenerTurno(id)); // MySQL borra sus conteos (ON DELETE CASCADE)
+        turnoRepository.delete(obtenerTurno(id));
     }
 
-    // ---------- Conteos ----------
-
     public List<ConteoDTO> conteosDeTurno(Long turnoId) {
-        obtenerTurno(turnoId); // 404 si el turno no existe
+        obtenerTurno(turnoId);
         return conteoRepository.findByTurnoIdOrderByHoraAsc(turnoId).stream().map(this::aDTO).toList();
     }
 
@@ -75,7 +71,6 @@ public class TurnoService {
         return conteoRepository.findByTurnoFechaOrderByHoraAsc(fecha).stream().map(this::aDTO).toList();
     }
 
-    /** El EMPLEADO guarda una hora (la crea o la actualiza). Solo mientras el turno está abierto. */
     public ConteoDTO guardarConteo(Long turnoId, int hora, ConteoRequest r) {
         Turno turno = obtenerTurno(turnoId);
         if (!turno.estaAbierto()) {
@@ -86,7 +81,6 @@ public class TurnoService {
         return aDTO(conteo);
     }
 
-    /** El SUPERVISOR corrige una hora de un turno ya guardado. */
     public ConteoDTO corregirConteo(Long turnoId, int hora, CorreccionRequest r) {
         verificarSupervisor(r.getSupervisorId());
         Turno turno = obtenerTurno(turnoId);
@@ -95,14 +89,11 @@ public class TurnoService {
                 r.getHombres(), r.getMujeres(), r.getMenores(), r.getSinClasificar(), r.getTransito());
 
         turno.setCorregido(true);
-        turno.setExportado(false); // el CSV exportado antes ya no coincide con los datos
+        turno.setExportado(false);
         turnoRepository.save(turno);
         return aDTO(conteo);
     }
 
-    // ---------- Reglas ----------
-
-    /** Mismas reglas que validarConteo de la app: sin negativos y tránsito <= ingresos. */
     public static void validarConteo(int hombres, int mujeres, int menores, int sinClasificar, int transito) {
         if (hombres < 0 || mujeres < 0 || menores < 0 || sinClasificar < 0 || transito < 0) {
             throw new IllegalArgumentException("No se permiten valores negativos");
@@ -133,7 +124,6 @@ public class TurnoService {
         return conteoRepository.save(conteo);
     }
 
-    /** Pregunta a usuarioMS (Feign) si el usuario es SUPERVISOR. */
     private void verificarSupervisor(Long usuarioId) {
         UsuarioDTO usuario;
         try {

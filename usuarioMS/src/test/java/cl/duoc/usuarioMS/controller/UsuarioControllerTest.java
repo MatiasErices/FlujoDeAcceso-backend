@@ -21,10 +21,10 @@ import cl.duoc.usuarioMS.service.UsuarioService;
 public class UsuarioControllerTest {
 
     @Mock
-    private UsuarioService service; // service simulado
+    private UsuarioService service;
 
     @InjectMocks
-    private UsuarioController controller; // controller real
+    private UsuarioController controller;
 
     @Test
     void login_correcto_devuelve200ConElRol() {

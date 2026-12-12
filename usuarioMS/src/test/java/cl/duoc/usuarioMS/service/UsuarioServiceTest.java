@@ -25,13 +25,13 @@ import cl.duoc.usuarioMS.util.HashClave;
 public class UsuarioServiceTest {
 
     @Mock
-    private UsuarioRepository usuarioRepository; // repositorio simulado: no toca MySQL
+    private UsuarioRepository usuarioRepository;
 
     @Mock
     private TipoUsuarioRepository tipoUsuarioRepository;
 
     @InjectMocks
-    private UsuarioService usuarioService; // service real con los mocks inyectados
+    private UsuarioService usuarioService;
 
     private Usuario camila;
 
@@ -43,13 +43,10 @@ public class UsuarioServiceTest {
 
     @Test
     void login_conClaveCorrecta_devuelveUsuarioConSuRol() {
-        // ARRANGE
         when(usuarioRepository.findByCorreoIgnoreCase("camila.r@duoc.cl")).thenReturn(Optional.of(camila));
 
-        // ACT
         UsuarioDTO resultado = usuarioService.login(new LoginRequest("camila.r@duoc.cl", "demo1234"));
 
-        // ASSERT
         assertEquals("Camila R.", resultado.getNombre());
         assertEquals("EMPLEADO", resultado.getRol());
     }

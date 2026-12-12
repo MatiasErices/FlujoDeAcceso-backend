@@ -2,7 +2,6 @@ package cl.duoc.turnoMS.util;
 
 import java.util.Arrays;
 
-/** Reparte un total en partes proporcionales; la última recibe lo que sobra (suma exacta). */
 public final class Reparto {
 
     private Reparto() {

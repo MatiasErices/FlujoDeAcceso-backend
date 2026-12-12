@@ -15,6 +15,5 @@ public interface ConteoRepository extends JpaRepository<Conteo, Long> {
 
     Optional<Conteo> findByTurnoIdAndHora(Long turnoId, int hora);
 
-    // "TurnoFecha" navega la relación: conteo.turno.fecha
     List<Conteo> findByTurnoFechaOrderByHoraAsc(String fecha);
 }

@@ -14,32 +14,32 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class ManejadorErrores {
 
-    @ExceptionHandler(NoSuchElementException.class)       // no existe
+    @ExceptionHandler(NoSuchElementException.class)
     public ResponseEntity<Map<String, String>> noEncontrado(NoSuchElementException e) {
         return respuesta(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)     // dato que rompe una regla
+    @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, String>> reglaInvalida(IllegalArgumentException e) {
         return respuesta(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
-    @ExceptionHandler(IllegalStateException.class)        // turno cerrado
+    @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<Map<String, String>> conflicto(IllegalStateException e) {
         return respuesta(HttpStatus.CONFLICT, e.getMessage());
     }
 
-    @ExceptionHandler(SecurityException.class)            // no es supervisor
+    @ExceptionHandler(SecurityException.class)
     public ResponseEntity<Map<String, String>> prohibido(SecurityException e) {
         return respuesta(HttpStatus.FORBIDDEN, e.getMessage());
     }
 
-    @ExceptionHandler(ServicioNoDisponibleException.class) // usuarioMS apagado
+    @ExceptionHandler(ServicioNoDisponibleException.class)
     public ResponseEntity<Map<String, String>> noDisponible(ServicioNoDisponibleException e) {
         return respuesta(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage());
     }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class) // falló @Valid
+    @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> datosInvalidos(MethodArgumentNotValidException e) {
         String mensaje = e.getBindingResult().getFieldErrors().stream()
                 .findFirst()
@@ -48,7 +48,7 @@ public class ManejadorErrores {
         return respuesta(HttpStatus.BAD_REQUEST, mensaje);
     }
 
-    @ExceptionHandler(HttpMessageNotReadableException.class) // JSON mal formado o enum inexistente
+    @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, String>> jsonInvalido(HttpMessageNotReadableException e) {
         return respuesta(HttpStatus.BAD_REQUEST, "Formato inválido: revise acceso (A1-A4), tipo (AM/PM) y números");
     }
